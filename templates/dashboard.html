@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block content %}<div class="heading"><div><label>YOUR SPACE</label><h1>Hello, {{current_user.name}} 👋</h1><p>Complaint activity overview</p></div><a class="btn" href="/complaints/new">＋ New complaint</a></div><div class="panel"><h2>Recent complaints</h2>{% include "table_complaints.html" %}</div>{% endblock %}

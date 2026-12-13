@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}<div class="heading"><div><label>PANCHAYAT INFORMATION</label><h1>{{title}}</h1></div>{% if current_user.is_authenticated and current_user.role=='admin' %}<a class="btn" href="/admin/add/{{ {'facilities':'facility','projects':'project','schemes':'scheme','notices':'notice','meetings':'meeting'}[kind] }}">＋ Add record</a>{% endif %}</div><div class="cards">{% for r in rows %}<article class="card">
+{% if kind=='facilities' %}<small>{{r.facility_type}} · {{r.condition}}</small><b>{{r.name}}</b><p>{{r.address}}</p><p>{{r.contact or ''}} {{r.details or ''}}</p>
+{% elif kind=='projects' %}<small>{{r.status}}</small><b>{{r.title}}</b><p>{{r.description}}</p><p>Ward: {{r.ward.name if r.ward else '—'}} · Budget ₹{{r.budget}} · Spent ₹{{r.spent}}</p>
+{% elif kind=='schemes' %}<b>{{r.name}}</b><small>{{r.department}}</small><p>Eligibility: {{r.eligibility}}</p><p>Documents: {{r.documents}}</p>{% if r.official_url %}<a href="{{r.official_url}}" target="_blank" rel="noopener">Official portal ↗</a>{% endif %}
+{% elif kind=='notices' %}<small>{{r.created_at.strftime('%d %b %Y')}}</small><b>{{r.title}}</b><p>{{r.body}}</p>
+{% elif kind=='meetings' %}<small>{{r.meeting_date}}</small><b>{{r.title}}</b><p>{{r.agenda}}</p><p>{{r.minutes}}</p>{% endif %}</article>{% else %}<p>No records available.</p>{% endfor %}</div>{% endblock %}
