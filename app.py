@@ -184,6 +184,13 @@ def seed():
  if Scheme.query.count()==0: db.session.add(Scheme(name="PM-KISAN information",department="Government of India",eligibility="Check current eligibility on the official portal.",documents="Refer to official portal.",official_url="https://pmkisan.gov.in/"))
  if Facility.query.count()==0: db.session.add(Facility(name="Sample Primary Health Centre",facility_type="Health",address="Replace with verified address",condition="Demo record"))
  db.session.commit()
-if __name__=="__main__":
- with app.app_context(): db.create_all(); seed()
- app.run(debug=True)
+if __name__ == "__main__":
+    with app.app_context():
+        db.create_all()
+        seed()
+
+    app.run(
+        host="0.0.0.0",
+        port=int(os.environ.get("PORT", 10000)),
+        debug=False
+    )
