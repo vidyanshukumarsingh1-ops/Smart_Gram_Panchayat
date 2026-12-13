@@ -9,9 +9,25 @@ from werkzeug.security import generate_password_hash, check_password_hash
 
 load_dotenv()
 app = Flask(__name__)
-app.config.update(SECRET_KEY=os.getenv("SECRET_KEY","dev-secret-change-me"),
- SQLALCHEMY_DATABASE_URI=os.getenv("DATABASE_URL","mysql+pymysql://root:password@localhost/smart_gram_panchayat?charset=utf8mb4"),
- SQLALCHEMY_TRACK_MODIFICATIONS=False, MAX_CONTENT_LENGTH=5*1024*1024)
+database_url = os.getenv("DATABASE_URL")
+
+if database_url and database_url.startswith("mysql://"):
+    database_url = database_url.replace(
+        "mysql://",
+        "mysql+pymysql://",
+        1
+    )
+
+app.config.update(
+    SECRET_KEY=os.getenv("SECRET_KEY", "dev-secret-change-me"),
+    SQLALCHEMY_DATABASE_URI=database_url or
+    "mysql+pymysql://root:password@localhost/smart_gram_panchayat?charset=utf8mb4",
+    SQLALCHEMY_TRACK_MODIFICATIONS=False,
+    MAX_CONTENT_LENGTH=5*1024*1024
+)
+#app.config.update(SECRET_KEY=os.getenv("SECRET_KEY","dev-secret-change-me"),
+# SQLALCHEMY_DATABASE_URI=os.getenv("DATABASE_URL","mysql+pymysql://root:password@localhost/smart_gram_panchayat?charset=utf8mb4"),
+# SQLALCHEMY_TRACK_MODIFICATIONS=False, MAX_CONTENT_LENGTH=5*1024*1024)
 db=SQLAlchemy(app); lm=LoginManager(app); lm.login_view="login"
 
 class Ward(db.Model):
